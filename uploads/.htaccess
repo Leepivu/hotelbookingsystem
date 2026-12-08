@@ -1,0 +1,5 @@
+# Uploaded pictures are only ever served as plain files. Scripts never run from this folder.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>
