@@ -6,22 +6,11 @@ declare(strict_types=1);
  *   require __DIR__ . '/config.php';
  */
 
-// ---- Database settings
-// The site picks the right set by itself: your own computer (XAMPP) or the web hosting.
-$siteHost = strtolower((string)($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? ''));
-if (in_array($siteHost, ['localhost', '127.0.0.1', '::1'], true)) {
-    // XAMPP on your own computer
-    define('DB_HOST', '127.0.0.1');
-    define('DB_NAME', 'hotel_booking_system');
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
-} else {
-    // InfinityFree hosting (Client Area > MySQL Databases)
-    define('DB_HOST', 'sql305.infinityfree.com');
-    define('DB_NAME', 'if0_43529042_hotelbooking');
-    define('DB_USER', 'if0_43529042');
-    define('DB_PASS', 'QoeIhcHZrQ9r0');
-}
+// ---- Database settings (change these to match your MySQL / XAMPP setup)
+const DB_HOST = '127.0.0.1';
+const DB_NAME = 'hotel_booking_system';
+const DB_USER = 'root';
+const DB_PASS = '';
 const DB_TIME_ZONE = '+07:00';          // keeps NOW() in MySQL equal to PHP time (Vietnam)
 
 // ---- Site settings
